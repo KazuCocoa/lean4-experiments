@@ -1,6 +1,7 @@
 // Only usable continuation edges go into the oracle. Rejected raw declarations are
 // supplied separately to the real Markdown fixtures to exercise that boundary.
 import assert from "node:assert/strict";
+import { isDeepStrictEqual } from "node:util";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
@@ -97,6 +98,23 @@ const examples = [
     ineligible: ["b"],
   }),
 ];
+// The one-way bridge cannot merge components. Publication is irrelevant to cycle diagnostics.
+examples.push(
+  fixture(
+    "disconnected cycles with a one-way bridge",
+    ["a", "b", "c", "d", "z"],
+    [],
+    [
+      ["a", "b"],
+      ["b", "a"],
+      ["b", "b"],
+      ["b", "c"],
+      ["c", "c"],
+      ["z", "d"],
+    ],
+    { opted: false },
+  ),
+);
 const cases = [...examples];
 const vertices = ["a", "b", "c"];
 const slots = vertices.flatMap((a) =>
@@ -118,8 +136,15 @@ for (let mask = 0; mask < 2 ** slots.length; mask++) {
     }
   }
 }
+function compareIds(left, right) {
+  if (left === right) return 0;
+  return left < right ? -1 : 1;
+}
 const queries = cases.map((c) => ({
-  routes: c.routes,
+  routes: [...c.routes].sort(
+    ([from, to], [otherFrom, otherTo]) =>
+      compareIds(from, otherFrom) || compareIds(to, otherTo),
+  ),
   roots: [...c.roots].sort(),
   vertices: [...c.vertices].sort(),
   ineligible: c.ineligible,
@@ -146,6 +171,19 @@ assert.equal(oracle[1].skills.a.minimumDepth, 0);
 assert.deepEqual(oracle[1].skills.a.sourceEntrypointIds, ["a", "b"]);
 assert.equal(oracle[2].skills.e.minimumDepth, 2);
 assert.equal(oracle[3].skills.d.state, "not-reached");
+
+assert.deepEqual(oracle[5].cycles, [
+  {
+    members: ["a", "b"],
+    edges: [
+      ["a", "b"],
+      ["b", "a"],
+      ["b", "b"],
+    ],
+    selfLoop: false,
+  },
+  { members: ["c"], edges: [["c", "c"]], selfLoop: true },
+]);
 
 function writeRepository(dir, c) {
   mkdirSync(dir);
@@ -197,8 +235,20 @@ try {
       reachable: index.reachableDiscoveryEligibleSkillIds,
       notReached: index.notReachedDiscoveryEligibleSkillIds,
       complete: index.coverage.complete,
+      cycles: index.diagnostics.discovery
+        .filter((d) => d.code === "DISCOVERY-ROUTE-CYCLE")
+        .map((d) => ({
+          members: d.details.cycleSkillIds,
+          selfLoop: d.details.selfLoop,
+          edges: d.details.cycleRoutes.map((r) => [r.sourceId, r.targetId]),
+        })),
     };
-    assert.deepEqual(actual, oracle[i], JSON.stringify(c));
+    if (!isDeepStrictEqual(actual, oracle[i])) {
+      const mismatch = { fixture: c, lean: oracle[i], typescript: actual };
+      throw new Error(
+        "Discovery comparison failed: " + JSON.stringify(mismatch),
+      );
+    }
   }
   const revision = (cwd) =>
     execFileSync("git", ["rev-parse", "HEAD"], {

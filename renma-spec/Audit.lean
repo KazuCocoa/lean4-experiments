@@ -14,7 +14,9 @@ run_cmd do
                ``RenmaSpec.Discovery.descriptive_iff,
                ``RenmaSpec.Readiness.level_iff, ``RenmaSpec.Readiness.failing_check_veto,
                ``RenmaSpec.Discovery.distance_iff_shortest, ``RenmaSpec.Discovery.distance_none_iff,
-               ``RenmaSpec.Discovery.mem_sources] do
+               ``RenmaSpec.Discovery.mem_sources, ``RenmaSpec.Discovery.mem_component,
+               ``RenmaSpec.Discovery.component_connected, ``RenmaSpec.Discovery.component_maximal,
+               ``RenmaSpec.Discovery.cyclic_iff_closed_walk] do
     for axiomName in ← collectAxioms decl do
       unless foundations.contains axiomName do
         throwError "{decl} depends on unapproved axiom {axiomName}"

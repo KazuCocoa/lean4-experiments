@@ -12,7 +12,9 @@ run_cmd do
                ``usable_iff, ``unique_at_iff, ``flagged_at_iff, ``route_iff, ``published_iff,
                ``RenmaSpec.Discovery.adoption_iff, ``RenmaSpec.Discovery.authoritative_iff,
                ``RenmaSpec.Discovery.descriptive_iff,
-               ``RenmaSpec.Readiness.level_iff, ``RenmaSpec.Readiness.failing_check_veto] do
+               ``RenmaSpec.Readiness.level_iff, ``RenmaSpec.Readiness.failing_check_veto,
+               ``RenmaSpec.Discovery.distance_iff_shortest, ``RenmaSpec.Discovery.distance_none_iff,
+               ``RenmaSpec.Discovery.mem_sources] do
     for axiomName in ← collectAxioms decl do
       unless foundations.contains axiomName do
         throwError "{decl} depends on unapproved axiom {axiomName}"

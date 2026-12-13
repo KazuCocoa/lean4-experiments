@@ -1,0 +1,10 @@
+{
+  "contract": "readiness-level",
+  "result": "pass",
+  "renmaRevision": "fb95f4a014e44d9a0c42c1a6c95cfbaef20465fe",
+  "specRevision": "3a3ee7121380bd48ca2a2f35b9a65b1f9bf0e01d",
+  "reports": 126,
+  "distinctScores": 41,
+  "inputSha256": "a361347a9ebb7e0250eed7001fb663059f8ed96df78412024f582451a5cba136",
+  "sourceSha256": "08fc14e2005d7542ef029d777048c813bcb204e6a6b43e3a4cea5f50b524536e"
+}

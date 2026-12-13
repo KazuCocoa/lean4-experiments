@@ -6,7 +6,7 @@ Baseline: Renma 0.44.2, `fb95f4a014e44d9a0c42c1a6c95cfbaef20465fe`. This map use
 | --- | --- | --- |
 | catalog, graph | Unique Skill target file. Required/optional membership and reachability after valid composition edge resolution. | Catalog normalization, ordinary lookup, graph construction, impact, provenance, SCC diagnostics, conflicts, versions and report ordering. The ambiguous Markdown dependents question is open. |
 | scan, metadata-keys, ownership | Duplicate-ID predicate at each catalog occurrence. | Metadata schema, diagnostic presentation, direct and inherited ownership, classification, policy and bounded instruction checks. Parser fixtures exercise raw inputs. |
-| readiness, skill-index | Lifecycle usability, publication, route eligibility, adoption state and coverage mode. | Individual route resolution, unreachable components, readiness vetoes and scoring with a fixed quality profile. |
+| readiness, skill-index | Lifecycle usability, publication, route eligibility, adoption state and coverage mode. Readiness score bands and failing-check veto. | Individual route resolution, unreachable components, score calculation and per-check evidence. |
 | trust-graph, execution-contract | — | Typed edge exclusion, coverage and projection of declared authority and executable relationships from supplied evidence. |
 | bom, diff, ci-report | — | Schema projections, stable ordering, count conservation, changes between supplied snapshots and severity gate decisions. Git ref resolution and checkout remain integration-tested. |
 | inspect, guide, init, scaffold, suggest-metadata, suggest-semantic-split | — | Outline/slice limits, deterministic candidate generation, overwrite decisions and authoring state. Retain golden tests for human-facing text and integration tests for file writes. |
@@ -55,9 +55,17 @@ Sources: [Discovery contract](https://github.com/KazuCocoa/renma/blob/fb95f4a/do
 
 All 432 baseline comparisons passed. Three separate edits to temporary Renma checkouts each made the ordinary comparison exit 1: counting only Skill IDs, using metadata presence to declare adoption without an effective entrypoint, and treating revoked Skills as usable. The 134 existing tests in the four targeted Discovery, readiness, lifecycle and rule suites also passed. [Baseline](evidence/eligibility.json) · [Exact mutations and first failing inputs](evidence/eligibility-regressions.json)
 
+## Readiness level
+
+[Readiness.lean](RenmaSpec/Readiness.lean) characterizes each level for every natural-number score and finite list of check statuses. A failing check always vetoes readiness. Without one, scores below 70 yield `not_ready`, 70–89 yield `needs_attention`, and scores of 90 or higher yield `ready`. These thresholds belong to [Renma's reviewed quality profile](https://github.com/KazuCocoa/renma/blob/fb95f4a/docs/quality-profile.md).
+
+Run `node Conformance/readiness.mjs ../../renma` with the same prerequisites. It invokes the production [readiness report builder](https://github.com/KazuCocoa/renma/blob/fb95f4a/src/commands/readiness.ts) on prepared graphs and findings. It supplies the resulting score and check statuses to Lean and compares the final level. This tests the **decision given the report inputs**. A bug that changes a score or check and consistently changes the level can still pass. The score formula, evidence collection, CLI exit code and check generation remain separate contracts.
+
+All 126 reports matched across 41 distinct scores. The harness requires witnesses with and without a failing check at scores 69, 70, 89, 90 and 100. Removing the veto from the high-score branch promoted a failing 100-point report to ready. Making 70 part of the low band downgraded a non-failing report to not ready. Both modified checkouts exited 1. The 62 existing readiness and support-integrity tests passed on the baseline. [Baseline](evidence/readiness.json) · [Mutations and counterexamples](evidence/readiness-regressions.json)
+
 ## Extending coverage
 
-1. Continue with readiness vetoes and score boundaries, usable Discovery route reachability, and aggregate invariants for BOM/diff.
+1. Continue with usable Discovery route reachability, readiness score components, and aggregate invariants for BOM/diff.
 2. For each addition, pin the revision, cite intent and call sites, classify ambiguous observations, prove a predicate over normalized data, and compare a public report or actual production entry point. Exercise a plausible faulty implementation using the same comparator.
 3. Record what each adapter assumes. Promote an ambiguous behavior to a contract only after a semantic decision. Compare snapshots on both sides of intentional compatibility changes.
 4. Track filesystem, Git, parser, serialized output and clock integration separately. Their observable success/error and canonicalization rules can be specified over explicit inputs. The external environment and the TypeScript implementation still need real integration tests. Full formal verification of TypeScript would additionally require a validated semantics and refinement argument.

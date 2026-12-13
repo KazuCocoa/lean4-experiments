@@ -1,3 +1,4 @@
 import RenmaSpec.Resolution
 import RenmaSpec.Composition
 import RenmaSpec.Eligibility
+import RenmaSpec.Adoption

@@ -38,7 +38,7 @@ const profiles = [
   [peer("contexts/shared.md", id)],
   [peer("skills/beta/SKILL.md", id), peer("contexts/shared.md", id)],
 ];
-const cases = [];
+const shapes = [];
 for (const status of [
   null,
   "experimental",
@@ -51,13 +51,13 @@ for (const status of [
   for (const valid of [true, false]) {
     for (const marker of ["absent", "valid", "invalid"]) {
       for (const peers of profiles) {
-        cases.push({ id, status, valid, marker, peers });
+        shapes.push({ id, status, valid, marker, peers });
       }
     }
   }
 }
 // An omitted ID falls back to the source path, which can collide with a declared ID.
-cases.push({
+shapes.push({
   id: skillPath,
   omitId: true,
   status: null,
@@ -65,12 +65,44 @@ cases.push({
   marker: "valid",
   peers: [peer("contexts/shadow.md", skillPath)],
 });
-cases.push({ id, status: null, valid: false, marker: "ambiguous", peers: [] });
+shapes.push({ id, status: null, valid: false, marker: "ambiguous", peers: [] });
+// A continuation declaration alone can establish partial adoption.
+for (const continuation of ["[]", "invalid-json"]) {
+  shapes.push({
+    id,
+    status: null,
+    valid: true,
+    marker: "absent",
+    continuation,
+    peers: [],
+  });
+}
+// Another file can supply the only entrypoint, or both can publish.
+for (const marker of ["absent", "valid"]) {
+  shapes.push({
+    id,
+    status: null,
+    valid: true,
+    marker,
+    peers: [{ path: "skills/beta/SKILL.md", id: "skill.beta", publish: true }],
+  });
+}
+const cases = shapes.flatMap((shape) =>
+  [false, true].map((opted) => ({ ...shape, opted })),
+);
 // The local frontmatter failures in these fixtures discard operational metadata.
 // Publication intent is inspected independently, including on an invalid document.
 const queries = cases.map((c) => {
   const effectiveId = c.valid ? c.id : skillPath;
   return {
+    opted: c.opted,
+    hasMetadata:
+      c.marker !== "absent" ||
+      c.continuation !== undefined ||
+      c.peers.some((p) => p.publish),
+    peerSkills: c.peers
+      .filter((p) => p.path.startsWith("skills/"))
+      .map((p) => ({ id: p.id, marker: p.publish ? "valid" : "absent" })),
     id: effectiveId,
     ids: [effectiveId, ...c.peers.map((p) => p.id)],
     status: c.valid ? c.status : null,
@@ -95,7 +127,12 @@ function write(root, path, lines) {
 }
 
 function writeFixture(root, c) {
+  write(root, "renma.config.json", [
+    JSON.stringify({ skill_discovery: { adopted: c.opted } }),
+  ]);
   const metadata = [];
+  if (c.continuation !== undefined)
+    metadata.push(`  renma.continues-with: ${JSON.stringify(c.continuation)}`);
   if (!c.omitId) metadata.push(`  renma.id: ${JSON.stringify(c.id)}`);
   if (c.status) metadata.push(`  renma.status: ${c.status}`);
   if (["suspended", "revoked"].includes(c.status)) {
@@ -129,6 +166,7 @@ function writeFixture(root, c) {
           "description: Review the Beta inputs.",
           "metadata:",
           `  renma.id: ${JSON.stringify(p.id)}`,
+          ...(p.publish ? ['  renma.published-entrypoint: "true"'] : []),
         ];
     write(root, p.path, ["---", ...lines, "---", "# Peer"]);
   }
@@ -170,7 +208,11 @@ try {
       unique: row.effectiveIdUnique,
       route: row.routeEligible,
       published: row.publication.accepted,
-      listed: index.publishedEntrypointIds.includes(queries[i].id),
+      entries: [...index.publishedEntrypointIds].sort(),
+      count: index.adoption.publishedEntrypointCount,
+      metadata: index.adoption.discoveryMetadataPresent,
+      state: index.adoption.state,
+      mode: index.coverage.mode,
       flaggedPaths: findings,
     };
     assert.deepEqual(
@@ -180,7 +222,11 @@ try {
         unique: result.unique,
         route: result.route,
         published: result.published,
-        listed: result.published,
+        entries: [...result.entries].sort(),
+        count: result.entries.length,
+        metadata: queries[i].hasMetadata,
+        state: result.state,
+        mode: result.mode,
         flaggedPaths,
       },
       label,

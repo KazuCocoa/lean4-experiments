@@ -1,8 +1,10 @@
-# A formal contract for Renma Skill target resolution
+# Formal contracts for Renma
 
 Given a finite catalog and a declared Skill target, which repository file, if any, does the evidence identify? The answer matters when selecting the wrong file would attach another Skill's lifecycle state or dependencies. This experiment runs entirely in the Lean lab against a separately checked-out Renma revision.
 
-## Run it
+The second contract covers reachability and required/optional membership for declared composition. Its proofs, conformance command, limitations and the inventory of open contracts are in [behavioral coverage](COVERAGE.md).
+
+## Run the Skill target experiment
 
 Install the toolchain named in `lean-toolchain` (Lean 4.15.0, with Lake) and Node 24.18.0. For the investigated baseline, run the following from `renma-spec/` in this repository. The clone path assumes sibling checkouts of the Lean lab and Renma.
 
@@ -53,6 +55,6 @@ From this directory, `renma catalog . --format json`, `renma graph . --format js
 
 ## CI and recommendation
 
-The [manual GitHub Actions workflow](../.github/workflows/renma-spec.yml) accepts a Renma revision, builds with the pinned toolchain, runs the same comparison and mutation control, and uploads the evidence. It has no production CI trigger. Once the workflow is present on the lab's default branch it can be dispatched there. The [local verification record](RESULTS.md) distinguishes measurements from expectations for a hosted runner.
+The composition comparison additionally installs Renma build dependencies and compiles the candidate. The [manual GitHub Actions workflow](../.github/workflows/renma-spec.yml) accepts a Renma revision, builds with the pinned toolchain, runs the same comparison and mutation control, and uploads the evidence. It has no production CI trigger. Once the workflow is present on the lab's default branch it can be dispatched there. The [local verification record](RESULTS.md) distinguishes measurements from expectations for a hosted runner.
 
-**Maintain the single contract as an opt-in pilot.** It clarified file versus record identity and detected an observable regression in optimized code. The adapter and proof fit one narrow seam. The toolchain download is the largest setup cost, and the negative control depends on a line of private implementation. The experiment establishes a reproducible review signal for agents. It has not measured a change in agent defect rate, reviewer time, or long-term proof maintenance. Before expanding, use it on a real resolver change and ask a second developer to update one reviewed case and explain its theorem. If that is affordable, try required/optional propagation on a pre-resolved graph. Keep readiness and BOM-wide verification deferred.
+**Keep the pilot opt-in.** It clarified file versus record identity and detected an observable regression in optimized code. The adapter and proof fit one narrow seam. The toolchain download is the largest setup cost, and the negative control depends on a line of private implementation. The experiment establishes a reproducible review signal for agents. It has not measured a change in agent defect rate, reviewer time, or long-term proof maintenance. Before expanding, use it on a real resolver change and ask a second developer to update one reviewed case and explain its theorem. The [composition experiment](COVERAGE.md#composition-membership) extends the pilot to required/optional propagation on a pre-resolved graph. Keep readiness and BOM-wide verification deferred.

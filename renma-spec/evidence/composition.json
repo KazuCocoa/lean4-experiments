@@ -1,0 +1,11 @@
+{
+  "contract": "composition-membership",
+  "result": "pass",
+  "renmaRevision": "fb95f4a014e44d9a0c42c1a6c95cfbaef20465fe",
+  "specRevision": "34c31125885927e5b273fc3d11004c18b9e453cb",
+  "inputSha256": "2970473123e69cb8dca73f15403eb3d6be1f2b39e394a42a2d8908f2ec81fd5f",
+  "compositionSourceSha256": "a812913862a405c625987b1e7316e01336210356512909e8f4941c7e263e34fb",
+  "named": 5,
+  "generated": 243,
+  "reportsCompared": 248
+}

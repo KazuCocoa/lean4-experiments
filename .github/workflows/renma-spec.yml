@@ -53,6 +53,10 @@ jobs:
         working-directory: renma-spec
         shell: bash
         run: node Conformance/readiness.mjs ../upstream | tee readiness-evidence.json
+      - name: Compare Discovery reachability
+        working-directory: renma-spec
+        shell: bash
+        run: node Conformance/reachability.mjs ../upstream | tee reachability-evidence.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
@@ -62,4 +66,5 @@ jobs:
             renma-spec/composition-evidence.json
             renma-spec/eligibility-evidence.json
             renma-spec/readiness-evidence.json
+            renma-spec/reachability-evidence.json
           if-no-files-found: ignore

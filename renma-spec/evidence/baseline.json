@@ -1,0 +1,38 @@
+{
+  "schema": "renma-spec.resolution.v1",
+  "toolchain": "leanprover/lean4:v4.15.0",
+  "leanVersion": "Lean (version 4.15.0, arm64-apple-darwin23.6.0, commit 11651562caae, Release)",
+  "node": "v24.18.0",
+  "specRevision": "5428dfff97088a2ae617c5702a39e0b075a0b981",
+  "specDirty": false,
+  "renmaRevision": "fb95f4a014e44d9a0c42c1a6c95cfbaef20465fe",
+  "resolverSha256": "26e2afcd0a389b47d27b59503e2c25e34910f9225fe6e6435cda9e551e580938",
+  "inputSha256": "38fea2bea91a4f3070f8ec8cc175c7765bda7cf83780aa8b74040c4f3d539002",
+  "named": 13,
+  "generated": 595,
+  "lakeBuild": "pass",
+  "comparison": {
+    "status": "pass",
+    "checks": 2432
+  },
+  "mutationControl": {
+    "status": "mismatch",
+    "checks": 14,
+    "fixture": "duplicate id across files",
+    "assets": [
+      {
+        "id": "shared",
+        "sourcePath": "skills/a/SKILL.md"
+      },
+      {
+        "id": "shared",
+        "sourcePath": "skills/b/SKILL.md"
+      }
+    ],
+    "target": "shared",
+    "declaration": "requires_skill",
+    "entry": "prepared",
+    "lean": null,
+    "typescript": "skills/b/SKILL.md"
+  }
+}

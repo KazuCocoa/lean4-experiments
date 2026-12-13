@@ -1,0 +1,46 @@
+name: Experimental Renma contract
+on:
+  workflow_dispatch:
+    inputs:
+      renma_ref:
+        description: Renma revision to compare
+        required: true
+        default: fb95f4a014e44d9a0c42c1a6c95cfbaef20465fe
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: KazuCocoa/renma
+          ref: ${{ inputs.renma_ref }}
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: renma-spec
+          auto-config: 'false'
+          build: 'true'
+          use-github-cache: 'false'
+      - name: Compare the candidate and exercise the negative control
+        working-directory: renma-spec
+        shell: bash
+        run: node Conformance/verify.mjs ../upstream --mutation-control | tee evidence.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: renma-resolution-evidence
+          path: renma-spec/evidence.json
+          if-no-files-found: ignore

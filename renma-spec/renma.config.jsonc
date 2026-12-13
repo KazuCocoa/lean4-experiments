@@ -1,0 +1,5 @@
+{
+  "globs": ["contexts/**/*.md", "skills/**/SKILL.md"],
+  "exclude": [".git", ".lake"],
+  "metadata": { "required": ["owner"] }
+}

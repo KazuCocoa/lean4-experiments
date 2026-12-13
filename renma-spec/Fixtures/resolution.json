@@ -1,0 +1,156 @@
+[
+  {
+    "name": "empty catalog",
+    "target": "skill.a",
+    "assets": [],
+    "expected": null
+  },
+  {
+    "name": "missing target",
+    "target": "skill.b",
+    "assets": [
+      {
+        "id": "skill.a",
+        "sourcePath": "skills/a/SKILL.md"
+      }
+    ],
+    "expected": null
+  },
+  {
+    "name": "exact id",
+    "target": "skill.a",
+    "assets": [
+      {
+        "id": "skill.a",
+        "sourcePath": "skills/a/SKILL.md"
+      }
+    ],
+    "expected": "skills/a/SKILL.md"
+  },
+  {
+    "name": "duplicate id across files",
+    "target": "shared",
+    "assets": [
+      {
+        "id": "shared",
+        "sourcePath": "skills/a/SKILL.md"
+      },
+      {
+        "id": "shared",
+        "sourcePath": "skills/b/SKILL.md"
+      }
+    ],
+    "expected": null
+  },
+  {
+    "name": "exact path selects second duplicate",
+    "target": "skills/b/SKILL.md",
+    "assets": [
+      {
+        "id": "shared",
+        "sourcePath": "skills/a/SKILL.md"
+      },
+      {
+        "id": "shared",
+        "sourcePath": "skills/b/SKILL.md"
+      }
+    ],
+    "expected": "skills/b/SKILL.md"
+  },
+  {
+    "name": "id collides with a different file path",
+    "target": "skills/a/SKILL.md",
+    "assets": [
+      {
+        "id": "by-path",
+        "sourcePath": "skills/a/SKILL.md"
+      },
+      {
+        "id": "skills/a/SKILL.md",
+        "sourcePath": "skills/b/SKILL.md"
+      }
+    ],
+    "expected": null
+  },
+  {
+    "name": "one row matches twice",
+    "target": "skills/a/SKILL.md",
+    "assets": [
+      {
+        "id": "skills/a/SKILL.md",
+        "sourcePath": "skills/a/SKILL.md"
+      }
+    ],
+    "expected": "skills/a/SKILL.md"
+  },
+  {
+    "name": "repeated rows at aliased path",
+    "target": "shared",
+    "assets": [
+      {
+        "id": "shared",
+        "sourcePath": "./skills/a/SKILL.md"
+      },
+      {
+        "id": "shared",
+        "sourcePath": "skills\\a\\SKILL.md"
+      }
+    ],
+    "expected": "skills/a/SKILL.md"
+  },
+  {
+    "name": "path spelling in request",
+    "target": "./skills\\b/SKILL.md",
+    "assets": [
+      {
+        "id": "skill.b",
+        "sourcePath": "skills/b/SKILL.md"
+      }
+    ],
+    "expected": "skills/b/SKILL.md"
+  },
+  {
+    "name": "case-sensitive id",
+    "target": "Skill.a",
+    "assets": [
+      {
+        "id": "skill.a",
+        "sourcePath": "skills/a/SKILL.md"
+      }
+    ],
+    "expected": null
+  },
+  {
+    "name": "id spelling stays literal",
+    "target": "./skill.a",
+    "assets": [
+      {
+        "id": "skill.a",
+        "sourcePath": "skills/a/SKILL.md"
+      }
+    ],
+    "expected": null
+  },
+  {
+    "name": "strip a single leading dot slash",
+    "target": "././skills/a/SKILL.md",
+    "assets": [
+      {
+        "id": "skill.a",
+        "sourcePath": "skills/a/SKILL.md"
+      }
+    ],
+    "expected": null
+  },
+  {
+    "name": "unicode file identity",
+    "target": "skill.研",
+    "assets": [
+      {
+        "id": "skill.研",
+        "sourcePath": "skills/研/SKILL.md"
+      }
+    ],
+    "expected": "skills/研/SKILL.md"
+  }
+]

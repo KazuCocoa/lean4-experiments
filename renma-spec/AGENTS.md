@@ -1,0 +1,7 @@
+# Working on Renma's formal contracts
+
+For a Renma issue affecting `resolveDependencyTarget`, `prepareDependencyTargetResolver`, or Skill target ambiguity, consult `contexts/skill-target-resolution.md` and `skills/verify-skill-resolution/SKILL.md`. The mapping to source, tests and out-of-scope callers is in `INVESTIGATION.md`.
+
+Record the issue's intended behavior and affected theorem before editing TypeScript. Run the proof and comparison driver against the actual candidate checkout. Attach the exit status and JSON evidence, or the build diagnostic. Preserve the smallest failing input.
+
+Treat a change to the declarative predicate, theorem statements, observed output, reviewed fixtures or audit as a semantic review item. Show the prior and proposed rule, the counterexample and affected callers. Obtain human contract review before accepting the new semantics. Never weaken a specification, remove a theorem or update expected results merely to pass a failing implementation.

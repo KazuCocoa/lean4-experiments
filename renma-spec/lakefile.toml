@@ -7,4 +7,4 @@ warningAsError = true
 
 [[lean_lib]]
 name = "RenmaSpec"
-roots = ["RenmaSpec", "Main", "CompositionMain", "EligibilityMain", "Audit"]
+roots = ["RenmaSpec", "Main", "CompositionMain", "EligibilityMain", "ReadinessMain", "Audit"]

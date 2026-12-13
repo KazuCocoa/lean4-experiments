@@ -1,0 +1,13 @@
+{
+  "contract": "discovery-eligibility",
+  "result": "pass",
+  "specRevision": "f5bbcce5e4df85a0bcd5a385a56dfde009077dc4",
+  "renmaRevision": "fb95f4a014e44d9a0c42c1a6c95cfbaef20465fe",
+  "inputSha256": "f34db7caf5472db26c03a6bb6948b977e7df1a48c903b4b79257b55c8fd43c01",
+  "repositories": 432,
+  "sourceSha256": {
+    "src/skill-discovery.ts": "8976888cc6150dc515b01771cf77da97a1cb89c804961b36f93cd6bc2d520b0a",
+    "src/lifecycle.ts": "1cfa0d571a9d8b36fe3dd38c37a79808be5d097574954de4f4ef42d92a2ba61f",
+    "src/rules.ts": "ca8e6d25c98432f5a1fc2c406aabb60aa8bad9935a2d23a85d29b00c202f4d9b"
+  }
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "mutation": "count only Skill IDs",
+    "file": "src/skill-discovery.ts",
+    "original": "countAssetIds(catalog.assets)",
+    "replacement": "countAssetIds(catalog.assets.filter(asset => asset.kind === \"skill\"))",
+    "exitCode": 1,
+    "fixture": {
+      "id": "skill.alpha",
+      "status": null,
+      "valid": true,
+      "marker": "absent",
+      "peers": [
+        {
+          "path": "contexts/shared.md",
+          "id": "skill.alpha"
+        }
+      ],
+      "opted": false
+    }
+  },
+  {
+    "mutation": "treat marker presence as publication",
+    "file": "src/skill-discovery.ts",
+    "original": "state: publishedEntrypointCount > 0 ? \"adopted\" : \"incomplete\"",
+    "replacement": "state: discoveryMetadataPresent ? \"adopted\" : \"incomplete\"",
+    "exitCode": 1,
+    "fixture": {
+      "id": "skill.alpha",
+      "status": null,
+      "valid": true,
+      "marker": "valid",
+      "peers": [
+        {
+          "path": "skills/beta/SKILL.md",
+          "id": "skill.alpha"
+        }
+      ],
+      "opted": true
+    }
+  },
+  {
+    "mutation": "allow revoked Skills",
+    "file": "src/lifecycle.ts",
+    "original": "  \"revoked\",\n",
+    "replacement": "",
+    "exitCode": 1,
+    "fixture": {
+      "id": "skill.alpha",
+      "status": "revoked",
+      "valid": true,
+      "marker": "absent",
+      "peers": [],
+      "opted": false
+    }
+  }
+]

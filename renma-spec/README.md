@@ -4,6 +4,8 @@ Given a finite catalog and a declared Skill target, which repository file, if an
 
 The second contract covers reachability and required/optional membership for declared composition. Its proofs, conformance command, limitations and the inventory of open contracts are in [behavioral coverage](COVERAGE.md).
 
+Discovery contracts now cover lifecycle, duplicate IDs, publication and repository adoption. See [proofs and comparison evidence](COVERAGE.md#skill-eligibility-and-discovery-adoption).
+
 ## Run the Skill target experiment
 
 Install the toolchain named in `lean-toolchain` (Lean 4.15.0, with Lake) and Node 24.18.0. For the investigated baseline, run the following from `renma-spec/` in this repository. The clone path assumes sibling checkouts of the Lean lab and Renma.

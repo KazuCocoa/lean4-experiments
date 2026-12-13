@@ -36,3 +36,7 @@ This **does not** prove the JavaScript implementation correct. Lean verifies pro
 The concurrency example assumes each request is *atomic* and has a well-defined linearization order. It does **not** prove real-world thread safety, absence of races at instruction-level interleavings, fairness, or lock correctness. In particular, production Appium sessions are much more complex than this deliberately minimal model.
 
 Useful next step: model a non-atomic close operation (read-state, mark-closing, free-resources) and a competing execute as separate steps; demonstrate an unsafe interleaving and repair it with a protocol invariant.
+
+## Renma Skill target resolution
+
+The [Renma experiment](renma-spec/README.md) checks a declared dependency's file identity against the actual TypeScript resolvers. The Lake project, generated cases, mutation control and manual CI workflow are isolated from Renma's release pipeline.

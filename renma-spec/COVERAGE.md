@@ -6,7 +6,7 @@ Baseline: Renma 0.44.2, `fb95f4a014e44d9a0c42c1a6c95cfbaef20465fe`. This map use
 | --- | --- | --- |
 | catalog, graph | Unique Skill target file. Required/optional membership and reachability after valid composition edge resolution. | Catalog normalization, ordinary lookup, graph construction, impact, provenance, SCC diagnostics, conflicts, versions and report ordering. The ambiguous Markdown dependents question is open. |
 | scan, metadata-keys, ownership | Duplicate-ID predicate at each catalog occurrence. | Metadata schema, diagnostic presentation, direct and inherited ownership, classification, policy and bounded instruction checks. Parser fixtures exercise raw inputs. |
-| readiness, skill-index | Lifecycle usability, publication, route eligibility, adoption state and coverage mode. Readiness score bands and failing-check veto. | Individual route resolution, unreachable components, score calculation and per-check evidence. |
+| readiness, skill-index | Lifecycle usability, publication, route eligibility, adoption state, coverage mode, shortest continuation depth, entrypoint provenance and cyclic component membership. Readiness score bands and failing-check veto. | Individual route resolution, diagnostic evidence locations, score calculation and per-check evidence. |
 | trust-graph, execution-contract | — | Typed edge exclusion, coverage and projection of declared authority and executable relationships from supplied evidence. |
 | bom, diff, ci-report | — | Schema projections, stable ordering, count conservation, changes between supplied snapshots and severity gate decisions. Git ref resolution and checkout remain integration-tested. |
 | inspect, guide, init, scaffold, suggest-metadata, suggest-semantic-split | — | Outline/slice limits, deterministic candidate generation, overwrite decisions and authoring state. Retain golden tests for human-facing text and integration tests for file writes. |
@@ -55,6 +55,21 @@ Sources: [Discovery contract](https://github.com/KazuCocoa/renma/blob/fb95f4a/do
 
 All 432 baseline comparisons passed. Three separate edits to temporary Renma checkouts each made the ordinary comparison exit 1: counting only Skill IDs, using metadata presence to declare adoption without an effective entrypoint, and treating revoked Skills as usable. The 134 existing tests in the four targeted Discovery, readiness, lifecycle and rule suites also passed. [Baseline](evidence/eligibility.json) · [Exact mutations and first failing inputs](evidence/eligibility-regressions.json)
 
+## Discovery routes
+
+An evaluated Skill records **every** published entrypoint that can reach it, including entrypoints on longer paths. Its one reported depth is the minimum number of usable continuation edges from **any** of those entrypoints. An entrypoint reaches itself at depth zero. Route-cycle diagnostics examine the entire usable graph, including components outside the reach of every published entrypoint. See [Renma's Discovery contract](https://github.com/KazuCocoa/renma/blob/fb95f4a/docs/skill-discovery.md) and [production traversal and cycle diagnostics](https://github.com/KazuCocoa/renma/blob/fb95f4a/src/skill-discovery.ts).
+
+| Lean source | Machine-checked contract |
+| --- | --- |
+| [Reachability.lean](RenmaSpec/Reachability.lean) | `distance_iff_shortest` characterizes success by existence of a walk of the reported length and absence of a shorter walk. `distance_none_iff` characterizes failure by absence of any walk. `mem_sources` characterizes membership in the complete list of reaching entrypoints. All hold on arbitrary finite lists of usable routes, with cycles and any number of roots. |
+| [RouteCycle.lean](RenmaSpec/RouteCycle.lean) | `mem_component` characterizes inventory members mutually reachable with the anchor. Component members reach one another, and every strongly connected subset containing that anchor lies inside its component. `cyclic_iff_closed_walk` equates the executable cycle test with a positive-length return walk when the inventory contains each route source. A singleton therefore needs a self-loop. |
+
+The reference distance algorithm expands a distance layer and consumes all remaining edges whose sources have been seen. The shrinking edge list proves termination even on cyclic input. It does not impose a depth cutoff. Renma uses a per-entrypoint queue and a separate SCC implementation. The reference model prioritizes a reviewable invariant and recomputes distances on small graphs.
+
+Run `node Conformance/reachability.mjs ../../renma` from this directory with the dependencies above. The driver writes real Markdown and configuration, builds Renma and compares the public Skill Index report fields. It compares the entire reachability object per Skill (including absent depth), reached/unreached lists, coverage completeness and cycle diagnostic member/edge lists with singleton-self-loop flags. The raw and usable edges for negative fixtures are supplied independently of Renma. Unknown, wrong-kind and inactive targets and a duplicate declaration exercise the boundary. The normalized model starts **after** usability and publication decisions. Canonical ordering for general Unicode IDs, diagnostic text, severity, exact line evidence, diagnostic IDs outside the cycle projection, and production scalability remain outside these proofs.
+
+All 390 reports agreed: six reviewed graphs plus all 64 directed non-self edge sets on three Skills crossed with three publication configurations and both adoption settings. The named cases add self-loops, competing distances, disconnected groups, an inactive bridge and an explicit one-way link between distinct cycle components. Four separate production mutations caused the ordinary driver to exit 1. They took the longest entrypoint distance, dropped a reaching entrypoint, traversed an unusable route, or suppressed a singleton cycle. All 134 tests in Renma's six Skill Discovery suites passed at the pinned revision. [Baseline](evidence/reachability.json) · [Exact mutations, fixtures and discrepancies](evidence/reachability-regressions.json)
+
 ## Readiness level
 
 [Readiness.lean](RenmaSpec/Readiness.lean) characterizes each level for every natural-number score and finite list of check statuses. A failing check always vetoes readiness. Without one, scores below 70 yield `not_ready`, 70–89 yield `needs_attention`, and scores of 90 or higher yield `ready`. These thresholds belong to [Renma's reviewed quality profile](https://github.com/KazuCocoa/renma/blob/fb95f4a/docs/quality-profile.md).
@@ -65,7 +80,7 @@ All 126 reports matched across 41 distinct scores. The harness requires witnesse
 
 ## Extending coverage
 
-1. Continue with usable Discovery route reachability, readiness score components, and aggregate invariants for BOM/diff.
+1. Continue with raw Discovery route resolution and representative selection, readiness score components, and aggregate invariants for BOM/diff.
 2. For each addition, pin the revision, cite intent and call sites, classify ambiguous observations, prove a predicate over normalized data, and compare a public report or actual production entry point. Exercise a plausible faulty implementation using the same comparator.
 3. Record what each adapter assumes. Promote an ambiguous behavior to a contract only after a semantic decision. Compare snapshots on both sides of intentional compatibility changes.
 4. Track filesystem, Git, parser, serialized output and clock integration separately. Their observable success/error and canonicalization rules can be specified over explicit inputs. The external environment and the TypeScript implementation still need real integration tests. Full formal verification of TypeScript would additionally require a validated semantics and refinement argument.

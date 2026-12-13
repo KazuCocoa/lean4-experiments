@@ -6,6 +6,8 @@ For a change to declared composition membership, open the [coverage map](COVERAG
 
 For changes affecting lifecycle gates, duplicate IDs, Skill publication or adoption, consult the Discovery section of `COVERAGE.md` and run `Conformance/eligibility.mjs` with Node against the candidate checkout.
 
+For changes to reachable Skills, minimum depth, source entrypoints or route-cycle diagnostics, consult `contexts/discovery-routes.md` and run `node Conformance/reachability.mjs <renma-checkout>`. Preserve the usable-route boundary in counterexamples.
+
 For readiness score bands or failing-check vetoes, run `Conformance/readiness.mjs` with Node and consult `RenmaSpec/Readiness.lean`. Changes to score calculation also require independent score fixtures.
 
 Record the issue's intended behavior and affected theorem before editing TypeScript. Run the proof and comparison driver against the actual candidate checkout. Attach the exit status and JSON evidence, or the build diagnostic. Preserve the smallest failing input.

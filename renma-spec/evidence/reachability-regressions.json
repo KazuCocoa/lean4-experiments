@@ -1,0 +1,248 @@
+[
+  {
+    "mutation": "retain the longest entrypoint distance",
+    "source": "src/skill-discovery.ts",
+    "original": "Math.min(minimumDepthBySkillId.get(skillId) ?? depth, depth)",
+    "replacement": "Math.max(minimumDepthBySkillId.get(skillId) ?? depth, depth)",
+    "exitCode": 1,
+    "fixture": {
+      "name": "different entrypoint distances",
+      "vertices": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "roots": [
+        "a",
+        "b"
+      ],
+      "routes": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "c",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "opted": true,
+      "ineligible": [],
+      "extras": []
+    },
+    "field": "skills.d.minimumDepth",
+    "lean": 1,
+    "typescript": 2
+  },
+  {
+    "mutation": "retain only the first reaching entrypoint",
+    "source": "src/skill-discovery.ts",
+    "original": "sources.add(entrypointId);",
+    "replacement": "if (!sources.size) sources.add(entrypointId);",
+    "exitCode": 1,
+    "fixture": {
+      "name": "different entrypoint distances",
+      "vertices": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "roots": [
+        "a",
+        "b"
+      ],
+      "routes": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "c",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "opted": true,
+      "ineligible": [],
+      "extras": []
+    },
+    "field": "skills.d.sourceEntrypointIds",
+    "lean": [
+      "a",
+      "b"
+    ],
+    "typescript": [
+      "a"
+    ]
+  },
+  {
+    "mutation": "follow resolved routes even when unusable",
+    "source": "src/skill-discovery.ts",
+    "original": "!route.usable ||\n      !route.representative",
+    "replacement": "!route.representative",
+    "exitCode": 1,
+    "fixture": {
+      "name": "rejected continuation cannot bridge to an eligible file",
+      "vertices": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "roots": [
+        "a"
+      ],
+      "routes": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "opted": true,
+      "ineligible": [
+        "c"
+      ],
+      "extras": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "missing"
+        ],
+        [
+          "a",
+          "context.peer"
+        ]
+      ],
+      "context": true
+    },
+    "field": "skills.d.state",
+    "lean": "not-reached",
+    "typescript": "reachable"
+  },
+  {
+    "mutation": "discard every singleton cyclic component",
+    "source": "src/skill-discovery.ts",
+    "original": "if (cycleSkillIds.length === 1 && !selfLoop) return [];",
+    "replacement": "if (cycleSkillIds.length === 1) return [];",
+    "exitCode": 1,
+    "fixture": {
+      "name": "disconnected cycles with a one-way bridge",
+      "vertices": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "z"
+      ],
+      "roots": [],
+      "routes": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "a"
+        ],
+        [
+          "b",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "c",
+          "c"
+        ],
+        [
+          "z",
+          "d"
+        ]
+      ],
+      "opted": false,
+      "ineligible": [],
+      "extras": []
+    },
+    "field": "cycles",
+    "lean": [
+      {
+        "selfLoop": false,
+        "members": [
+          "a",
+          "b"
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "a"
+          ],
+          [
+            "b",
+            "b"
+          ]
+        ]
+      },
+      {
+        "selfLoop": true,
+        "members": [
+          "c"
+        ],
+        "edges": [
+          [
+            "c",
+            "c"
+          ]
+        ]
+      }
+    ],
+    "typescript": [
+      {
+        "members": [
+          "a",
+          "b"
+        ],
+        "selfLoop": false,
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "a"
+          ],
+          [
+            "b",
+            "b"
+          ]
+        ]
+      }
+    ]
+  }
+]

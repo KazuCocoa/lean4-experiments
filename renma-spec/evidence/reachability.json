@@ -1,0 +1,11 @@
+{
+  "contract": "discovery-reachability",
+  "result": "pass",
+  "renmaRevision": "fb95f4a014e44d9a0c42c1a6c95cfbaef20465fe",
+  "specRevision": "e0ab5b7665d4acf1c978bd041b927b8f299748fe",
+  "named": 6,
+  "generated": 384,
+  "reportsCompared": 390,
+  "inputSha256": "bcdc323faecad1baeccbb58dbd804f91017540f2746725eba4932abe3575f5ca",
+  "discoverySourceSha256": "8976888cc6150dc515b01771cf77da97a1cb89c804961b36f93cd6bc2d520b0a"
+}

@@ -38,13 +38,17 @@ jobs:
         working-directory: renma-spec
         shell: bash
         run: node Conformance/verify.mjs ../upstream --mutation-control | tee evidence.json
-      - name: Install Renma build dependencies for composition reports
+      - name: Install Renma build dependencies for report comparisons
         working-directory: upstream
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Compare declared composition membership
         working-directory: renma-spec
         shell: bash
         run: node Conformance/composition.mjs ../upstream | tee composition-evidence.json
+      - name: Compare Skill eligibility and duplicate ID findings
+        working-directory: renma-spec
+        shell: bash
+        run: node Conformance/eligibility.mjs ../upstream | tee eligibility-evidence.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
@@ -52,4 +56,5 @@ jobs:
           path: |
             renma-spec/evidence.json
             renma-spec/composition-evidence.json
+            renma-spec/eligibility-evidence.json
           if-no-files-found: ignore

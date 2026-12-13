@@ -1,0 +1,10 @@
+name = "renma-spec"
+version = "0.1.0"
+defaultTargets = ["RenmaSpec"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "RenmaSpec"
+roots = ["RenmaSpec", "Main", "Audit"]
